@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Grocery.App.ViewModels"
+    x:Class="Grocery.App.Views.ProductCategoriesView"
+    Title="{Binding CategoryName}">
+
+    <Shell.TitleView>
+        <Grid>
+            <Label Text="{Binding CategoryName}" FontSize="Large" HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Border Stroke="#C49B33" StrokeThickness="4" Padding="10" Margin="10" HorizontalOptions="Center">
+        <CollectionView ItemsSource="{Binding Products}" Margin="20" HorizontalOptions="Center">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <!-- Header row -->
+            <CollectionView.Header>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Text="Naam van het product" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="Prijs" Grid.Column="1" FontAttributes="Bold"/>
+                    <Label Text="Voorraad" Grid.Column="2" FontAttributes="Bold"/>
+                    <Label Text="THT datum" Grid.Column="3" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+                </Grid>
+            </CollectionView.Header>
+
+            <!-- Item template -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" Text="{Binding Name}" />
+                        <Label Grid.Column="1" Text="{Binding Price, StringFormat='€{0:F2}'}"/>
+                        <Label Grid.Column="2" Text="{Binding Quantity, StringFormat='{}{0} op voorraad'}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding Quantity}" Value="0">
+                                    <Setter Property="Text" Value="niet op voorraad" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Grid.Column="3" Text="{Binding ShelfLife}" HorizontalOptions="End"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Border>
+</ContentPage>
